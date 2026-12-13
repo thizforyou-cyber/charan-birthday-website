@@ -190,7 +190,7 @@
         <span class="motion-card__label">${esc(p.caption || "A moment to remember")}</span>
       </button>`;
     }).join("");
-    motionTrack.innerHTML = motionCards;
+    motionTrack.innerHTML = motionCards + motionCards;
     motionTrack.addEventListener("click", (event) => {
       const card = event.target.closest("[data-motion-index]");
       if (card) {
