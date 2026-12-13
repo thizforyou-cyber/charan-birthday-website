@@ -23,9 +23,10 @@ window.BIRTHDAY = {
   ],
 
   letter: [
-    "Twenty-five looks good on you. It looks like late-night talks, loud laughter, and the kind of kindness people remember long after you've left the room.",
-    "This little corner of the internet is yours: a collection of moments, faces and memories that prove how much light you bring into the world.",
-    "Here's to the year ahead: may it be softer where you need softness, braver where you need courage, and full of everything you've been quietly wishing for.",
+    "Twenty-five looks good on you. Funny how quickly time flies — some moments pass before we even realise how precious they are, and once they're gone, we can't get them back. So enjoy every little moment, make memories, and don't forget to live them while they're happening.",
+    "This little corner of the internet is yours — a collection of moments, familiar faces, random memories and little pieces of time that remind you how much light you bring into the lives around you.",
+    "Here's to the year ahead. May life be gentle when you need a little softness, give you courage when things get difficult, and surprise you with the things you've been quietly wishing for.",
+    "Keep smiling, keep growing, and make these twenty-five count. 🤍",
   ],
-  signature: "with all the love in the world",
+  signature: "someone 😌",
 };
