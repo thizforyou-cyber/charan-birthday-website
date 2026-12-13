@@ -89,17 +89,34 @@
   }
   musicButton.addEventListener("click", () => setMusic(!musicOn));
 
-  /* ───── Gate ───── */
+  /* ───── One-tap birthday entrance ───── */
   document.body.classList.add("locked");
-  $("#openGate").addEventListener("click", (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    $("#gate").classList.add("open");
+  const gate = $("#gate");
+  const gateButton = $("#openGate");
+  const gateHint = $("#gateHint");
+  let gateOpened = false;
+
+  // The photo archive is prepared before app.js is loaded. Enable the entrance
+  // only when the click handler is ready, so early taps are never lost.
+  gateButton.disabled = false;
+  gate.setAttribute("aria-busy", "false");
+  if (gateHint) gateHint.textContent = "tap anywhere to open your surprise";
+
+  function openBirthdayGate(event) {
+    if (gateOpened || gateButton.disabled) return;
+    gateOpened = true;
+    const r = gateButton.getBoundingClientRect();
+    gate.classList.add("open");
     document.body.classList.remove("locked");
     document.body.classList.add("ready");
-    burst(r.left + r.width / 2, r.top + r.height / 2, 220);
+    burst(r.left + r.width / 2, r.top + r.height / 2, 180);
     setMusic(true);
-    setTimeout(() => $("#gate").remove(), 1000);
-  });
+    gate.removeEventListener("click", openBirthdayGate);
+    setTimeout(() => gate.remove(), 850);
+  }
+
+  // One tap anywhere on the opening screen is enough (including the seal).
+  gate.addEventListener("click", openBirthdayGate, { once: true });
 
   /* ───── Countdown ───── */
   const target = new Date(cfg.date).getTime();
@@ -166,7 +183,7 @@
     const motionCards = photos.map((p, i) => {
       const image = p.placeholder
         ? placeholderHTML(i)
-        : `<img src="${esc(p.src)}" alt="${esc(p.caption || `${cfg.name}, memory ${i + 1}`)}" draggable="false">`;
+        : `<img src="${esc(p.src)}" alt="${esc(p.caption || `${cfg.name}, memory ${i + 1}`)}" loading="lazy" decoding="async" draggable="false">`;
       return `<button class="motion-card" type="button" data-motion-index="${i}" aria-label="Open memory ${i + 1}">
         <span class="motion-card__image">${image}</span>
         <span class="motion-card__label">${esc(p.caption || "A moment to remember")}</span>
