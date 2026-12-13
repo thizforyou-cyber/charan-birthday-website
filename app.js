@@ -64,7 +64,7 @@
 
   /* ───── Uploaded birthday background music ───── */
   const musicButton = $("#musicToggle");
-  const birthdayAudio = new Audio("media/birthday.mp3");
+  const birthdayAudio = new Audio("https://raw.githubusercontent.com/thizforyou-cyber/birthday-website-45f5c7/main/media/birthday.mp3");
   birthdayAudio.loop = true;
   birthdayAudio.preload = "auto";
   birthdayAudio.volume = 0.55;
