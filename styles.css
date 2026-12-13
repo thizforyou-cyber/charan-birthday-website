@@ -56,7 +56,10 @@ a { color: inherit; }
   transition: opacity .9s var(--ease), visibility .9s;
 }
 .gate.open { opacity: 0; visibility: hidden; }
-.gate__inner { text-align: center; padding: 1.5rem; }\n.gate { cursor: pointer; }\n.gate__inner, .gate__inner * { -webkit-tap-highlight-color: transparent; }\n.seal:disabled { opacity: .65; cursor: wait; }
+.gate__inner { text-align: center; padding: 1.5rem; }
+.gate { cursor: pointer; }
+.gate__inner, .gate__inner * { -webkit-tap-highlight-color: transparent; }
+.seal:disabled { opacity: .65; cursor: wait; }
 .gate__to { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(2rem, 6vw, 3.4rem); margin-bottom: 2rem; }
 .gate__to span { color: var(--gold); }
 .seal { width: 140px; height: 140px; animation: bob 3s ease-in-out infinite; transition: transform .4s var(--ease); }
