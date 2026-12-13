@@ -328,3 +328,31 @@ section { padding: 7rem clamp(1.25rem, 5vw, 5rem); position: relative; }
   html { scroll-behavior: auto; }
 }
 
+
+
+/* Clear, fluid way to move on from the long first chapter */
+.chapter-next {
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  margin: 2.5rem auto 0;
+  padding: .95rem 1.35rem;
+  border: 1px solid rgba(242,200,121,.55);
+  border-radius: 999px;
+  color: var(--cream);
+  background: rgba(30,10,16,.38);
+  text-decoration: none;
+  font-size: .88rem;
+  letter-spacing: .035em;
+  transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+}
+.chapter-next span { color: var(--gold); font-size: 1.15rem; transition: transform .25s var(--ease); }
+.chapter-next:hover { background: rgba(242,200,121,.12); border-color: var(--gold); transform: translateY(-2px); }
+.chapter-next:hover span { transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .chapter-next, .chapter-next span { transition: none; }
+}
