@@ -2,7 +2,7 @@
 (async () => {
   try {
     if (!window.JSZip) throw new Error("The ZIP library did not load.");
-    const response = await fetch("charan.zip");
+    const response = await fetch("https://raw.githubusercontent.com/thizforyou-cyber/birthday-website-45f5c7/main/charan.zip");
     if (!response.ok) throw new Error("Could not load the birthday photo archive.");
     const archive = await JSZip.loadAsync(await response.arrayBuffer());
     const entries = Object.values(archive.files)
