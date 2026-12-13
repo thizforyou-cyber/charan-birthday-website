@@ -289,8 +289,10 @@
       const r = c.getBoundingClientRect();
       burst(r.left + r.width / 2, r.top, 25);
       if (lit === 0) {
-        $("#cakeHint").textContent = "all out";
+        $("#cakeHint").textContent = "your wish is on its way";
         $("#wish").hidden = false;
+        $("#finalGift").hidden = false;
+        $("#finalGift").scrollIntoView({ behavior: "smooth", block: "center" });
         setTimeout(() => {
           burst(innerWidth * 0.25, innerHeight * 0.6, 160);
           burst(innerWidth * 0.75, innerHeight * 0.6, 160);
@@ -298,5 +300,31 @@
       }
     });
     candles.appendChild(c);
+  }
+
+  /* Final birthday gift reveal */
+  const finalGiftButton = $("#openFinalGift");
+  if (finalGiftButton) {
+    finalGiftButton.addEventListener("click", () => {
+      finalGiftButton.classList.add("opened");
+      $("#finalNote").hidden = false;
+      $("#finalNote").scrollIntoView({ behavior: "smooth", block: "center" });
+      burst(innerWidth / 2, innerHeight / 2, 220);
+    });
+  }
+  const replayCake = $("#replayCake");
+  if (replayCake) {
+    replayCake.addEventListener("click", () => {
+      document.querySelectorAll(".candle").forEach((c) => {
+        c.classList.remove("out");
+        c.disabled = false;
+      });
+      lit = groups;
+      $("#cakeHint").textContent = "tap each candle to blow it out";
+      $("#wish").hidden = true;
+      $("#finalGift").hidden = true;
+      $("#finalNote").hidden = true;
+      $("#cake").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 })();
