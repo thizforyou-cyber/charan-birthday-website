@@ -64,6 +64,6 @@
   }
 
   const app = document.createElement("script");
-  app.src = "app.js";
+  app.src = "app.js?v=20261213-2";
   document.body.appendChild(app);
 })();
