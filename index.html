@@ -17,13 +17,13 @@
   <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn birthday music on">♫ <span>Birthday music off</span></button>
 
   <!-- Opening envelope -->
-  <div class="gate" id="gate" role="dialog" aria-label="Open your birthday surprise">
+  <div class="gate" id="gate" role="dialog" aria-label="Open your birthday surprise" aria-busy="true">
     <div class="gate__inner">
       <p class="gate__to">for <span data-name>Charan</span></p>
-      <button class="seal" id="openGate" aria-label="Open">
+      <button class="seal" id="openGate" type="button" aria-label="Open" disabled>
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" /><text x="50" y="62" text-anchor="middle">25</text></svg>
       </button>
-      <p class="gate__hint">tap the seal</p>
+      <p class="gate__hint" id="gateHint">getting your surprise ready…</p>
     </div>
   </div>
 
