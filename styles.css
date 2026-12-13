@@ -274,8 +274,7 @@ section { padding: 7rem clamp(1.25rem, 5vw, 5rem); position: relative; }
   display: flex; width: max-content; gap: 1.2rem; padding: 0 .35rem;
   animation: memory-drift 90s linear infinite; transform: translateZ(0);
 }
-.motion-window:hover .motion-track,
-.motion-window:focus-within .motion-track { animation-play-state: paused; }
+.motion-window:hover .motion-track { animation-play-state: paused; }
 .motion-card { scroll-snap-align: start; }
 .motion-card {
   flex: 0 0 clamp(190px, 24vw, 300px); padding: .65rem .65rem .85rem;
@@ -320,7 +319,7 @@ section { padding: 7rem clamp(1.25rem, 5vw, 5rem); position: relative; }
 
 
 /* Smoother mobile interactions and lighter memory animations */
-.motion-window { touch-action: pan-y pinch-zoom; }
+.motion-window { touch-action: pan-x pan-y pinch-zoom; }
 .motion-track { transform: translateZ(0); backface-visibility: hidden; }
 .motion-skip {
   display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.2rem;
