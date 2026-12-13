@@ -90,7 +90,6 @@
   musicButton.addEventListener("click", () => setMusic(!musicOn));
 
   /* ───── One-tap birthday entrance ───── */
-  document.body.classList.add("locked");
   const gate = $("#gate");
   const gateButton = $("#openGate");
   const gateHint = $("#gateHint");
@@ -100,6 +99,7 @@
   // photo archive is downloading. This handler adds confetti and music when
   // the main app has finished loading.
   if (gate && gateButton) {
+    if (gate.dataset.opened !== "true") document.body.classList.add("locked");
     gateButton.disabled = false;
     gate.setAttribute("aria-busy", "false");
     if (gateHint) gateHint.textContent = "tap 25 to open your surprise";
