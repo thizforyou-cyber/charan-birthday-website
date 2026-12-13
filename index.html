@@ -17,15 +17,34 @@
   <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn birthday music on">♫ <span>Birthday music off</span></button>
 
   <!-- Opening envelope -->
-  <div class="gate" id="gate" role="dialog" aria-label="Open your birthday surprise" aria-busy="true">
+  <div class="gate" id="gate" role="dialog" aria-label="Open your birthday surprise" aria-busy="false">
     <div class="gate__inner">
       <p class="gate__to">for <span data-name>Charan</span></p>
-      <button class="seal" id="openGate" type="button" aria-label="Open" disabled>
+      <button class="seal" id="openGate" type="button" aria-label="Open">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" /><text x="50" y="62" text-anchor="middle">25</text></svg>
       </button>
-      <p class="gate__hint" id="gateHint">getting your surprise ready…</p>
+      <p class="gate__hint" id="gateHint">tap 25 to open your surprise</p>
     </div>
   </div>
+  <script>
+    // Keep the birthday entrance responsive even while the photo archive loads.
+    (() => {
+      const gate = document.getElementById("gate");
+      const seal = document.getElementById("openGate");
+      const hint = document.getElementById("gateHint");
+      if (!gate || !seal) return;
+      seal.disabled = false;
+      if (hint) hint.textContent = "tap 25 to open your surprise";
+      seal.addEventListener("click", () => {
+        if (gate.dataset.opened === "true") return;
+        gate.dataset.opened = "true";
+        gate.classList.add("open");
+        document.body.classList.remove("locked");
+        document.body.classList.add("ready");
+        window.setTimeout(() => gate.remove(), 950);
+      }, { once: true });
+    })();
+  </script>
 
   <header class="hero" id="top">
     <div class="hero__ribbon" aria-hidden="true">
