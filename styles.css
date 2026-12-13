@@ -272,8 +272,10 @@ section { padding: 7rem clamp(1.25rem, 5vw, 5rem); position: relative; }
 }
 .motion-track {
   display: flex; width: max-content; gap: 1.2rem; padding: 0 .35rem;
-  animation: none; transform: none;
+  animation: memory-drift 90s linear infinite; transform: translateZ(0);
 }
+.motion-window:hover .motion-track,
+.motion-window:focus-within .motion-track { animation-play-state: paused; }
 .motion-card { scroll-snap-align: start; }
 .motion-card {
   flex: 0 0 clamp(190px, 24vw, 300px); padding: .65rem .65rem .85rem;
