@@ -41,6 +41,24 @@
         gate.classList.add("open");
         document.body.classList.remove("locked");
         document.body.classList.add("ready");
+
+        // Start the soundtrack directly inside this tap, before the photo archive loads.
+        const musicButton = document.getElementById("musicToggle");
+        const birthdayAudio = new Audio("https://raw.githubusercontent.com/thizforyou-cyber/birthday-website-45f5c7/main/media/birthday.mp3");
+        birthdayAudio.loop = true;
+        birthdayAudio.preload = "auto";
+        birthdayAudio.volume = 0.55;
+        window.BIRTHDAY_AUDIO = birthdayAudio;
+        birthdayAudio.play().then(() => {
+          if (musicButton) {
+            musicButton.setAttribute("aria-pressed", "true");
+            musicButton.setAttribute("aria-label", "Turn birthday music off");
+            musicButton.querySelector("span").textContent = "Birthday music on";
+          }
+        }).catch(() => {
+          if (musicButton) musicButton.querySelector("span").textContent = "Tap for birthday music";
+        });
+
         window.setTimeout(() => gate.remove(), 950);
       }, { once: true });
     })();
@@ -95,7 +113,7 @@
 
   <section class="memory-motion" id="memoryMotion">
     <div class="section-head">
-      <p class="eyebrow">chapter three</p>
+      <p class="eyebrow">chapter two</p>
       <h2>Moments <em>in motion</em></h2>
       <p class="hand">every little memory, moving together</p>
     </div>
@@ -107,7 +125,7 @@
 
   <section class="letter" id="letter">
     <div class="letter__paper reveal-on-scroll">
-      <p class="eyebrow">chapter four</p>
+      <p class="eyebrow">chapter three</p>
       <h2>Dear <em data-name>Charan</em>,</h2>
       <div id="letterBody"></div>
       <p class="letter__sign hand" id="signature"></p>
@@ -129,21 +147,6 @@
       </div>
     </div>
     <p class="wish" id="wish" hidden>Wish made. Now it's on its way. <br /><em>Happy 25th.</em></p>
-    <div class="final-gift" id="finalGift" hidden>
-      <p class="hand">one last little surprise…</p>
-      <button class="gift-button" id="openFinalGift" type="button" aria-label="Open your final birthday surprise">
-        <span class="gift-bow" aria-hidden="true">✦</span>
-        <span class="gift-box" aria-hidden="true">🎁</span>
-        <span class="gift-button__label">open your final surprise</span>
-      </button>
-    </div>
-    <div class="final-note" id="finalNote" hidden aria-live="polite">
-      <p class="eyebrow">a little note for you</p>
-      <h2>25 looks good on you, <em>Charan.</em></h2>
-      <p>May this next chapter bring you unexpected happiness, people who feel like home, dreams that come true, and countless reasons to smile.</p>
-      <p class="final-note__sign hand">Keep shining. The best is still ahead. ♡</p>
-      <button class="replay-cake" id="replayCake" type="button">make another wish ↗</button>
-    </div>
   </section>
 
   <footer class="foot">
