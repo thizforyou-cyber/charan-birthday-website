@@ -368,3 +368,35 @@ section { padding: 7rem clamp(1.25rem, 5vw, 5rem); position: relative; }
   html { scroll-behavior: auto; }
   .chapter-next, .chapter-next span { transition: none; }
 }
+
+
+/* The final envelope reveal */
+.finale { position: relative; overflow: hidden; text-align: center; padding: 7rem 1.25rem 8rem; background: radial-gradient(ellipse at 50% 25%, rgba(110,34,51,.75), transparent 62%); }
+.finale[hidden] { display: none; }
+.finale--show { animation: finale-in 1.1s var(--ease) both; }
+@keyframes finale-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.finale__stars { color: var(--gold); opacity: .75; letter-spacing: .5em; font-size: 1.4rem; margin-bottom: 2rem; animation: finale-glow 3s ease-in-out infinite alternate; }
+@keyframes finale-glow { to { opacity: 1; text-shadow: 0 0 24px rgba(242,200,121,.65); } }
+.finale h2 { font: 400 clamp(2.8rem, 8vw, 5.5rem)/1 var(--display); margin: .8rem 0; }
+.finale h2 em, .finale__letter h3 em { color: var(--gold); }
+.finale__intro { color: var(--cream-2); margin: 1rem 0 2rem; }
+.finale__envelope { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin: 0 auto; min-width: min(300px, 90vw); padding: 1.6rem 2rem; border: 1px solid rgba(242,200,121,.55); border-radius: 18px; background: linear-gradient(145deg, rgba(247,234,215,.12), rgba(30,10,16,.45)); box-shadow: 0 20px 55px rgba(0,0,0,.25); transition: transform .3s var(--ease), border-color .3s; }
+.finale__envelope:hover { transform: translateY(-5px); border-color: var(--gold); }
+.finale__envelope-icon { font-size: 3.2rem; color: var(--gold); line-height: 1.2; }
+.finale__envelope span:nth-child(2) { font-family: var(--display); font-size: 1.25rem; }
+.finale__tap { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; opacity: .65; }
+.finale__envelope.is-open { opacity: .72; }
+.finale__letter { max-width: 650px; margin: 2.5rem auto 0; padding: clamp(1.6rem, 5vw, 3.2rem); text-align: left; color: var(--ink); background: var(--cream); background-image: repeating-linear-gradient(transparent 0 34px, rgba(110,34,51,.1) 34px 35px); box-shadow: 0 25px 70px rgba(0,0,0,.38); transform: rotate(-.5deg); animation: rise .8s var(--ease) both; }
+.finale__letter .eyebrow { color: var(--rose); }
+.finale__letter h3 { font: 400 clamp(2rem, 5vw, 3.2rem)/1.1 var(--display); margin: .8rem 0 1.4rem; color: var(--wine); }
+.finale__letter h3 em { color: var(--rose); }
+.finale__letter > p:not(.eyebrow):not(.hand) { font: 350 1.08rem/1.8 var(--display); margin: 0 0 1.1rem; }
+.finale__letter .finale__closing { font-weight: 600; color: var(--wine-2); }
+.finale__memory { margin: 1.6rem auto; max-width: 300px; padding: .55rem .55rem .8rem; background: white; box-shadow: 0 8px 22px rgba(0,0,0,.18); transform: rotate(1.5deg); text-align: center; }
+.finale__memory img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.finale__memory span { display: block; padding: .6rem .2rem 0; font: 1.4rem var(--hand); }
+.finale__signature { color: var(--wine-3); text-align: right; margin-top: 1.4rem; }
+.finale__replay { display: block; margin: 2.5rem auto 0; padding: .9rem 1.3rem; border: 1px solid rgba(247,234,215,.35); border-radius: 999px; font-size: .78rem; letter-spacing: .06em; }
+.finale__replay:hover { background: rgba(247,234,215,.1); }
+@media (max-width: 600px) { .finale { padding-top: 5rem; } .finale__letter { margin-inline: .25rem; } }
+@media (prefers-reduced-motion: reduce) { .finale--show, .finale__letter, .finale__stars { animation: none; } }
