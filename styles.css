@@ -328,23 +328,3 @@ section { padding: 7rem clamp(1.25rem, 5vw, 5rem); position: relative; }
   html { scroll-behavior: auto; }
 }
 
-
-/* Final birthday surprise — gift reveal */
-.final-gift { margin: 2.2rem auto 0; animation: rise .9s var(--ease) both; }
-.final-gift[hidden], .final-note[hidden] { display: none; }
-.final-gift > .hand { font-size: 1.7rem; color: var(--cream-2); margin-bottom: .4rem; }
-.gift-button { display: grid; justify-items: center; gap: .45rem; margin: .5rem auto 0; padding: .7rem 1.5rem 1rem; color: var(--cream); cursor: pointer; }
-.gift-box { display: block; font-size: clamp(4.5rem, 15vw, 7rem); line-height: 1.15; filter: drop-shadow(0 14px 18px rgba(0,0,0,.28)); transition: transform .5s var(--ease); }
-.gift-bow { color: var(--gold); font-size: 1.5rem; margin-bottom: -.5rem; animation: gift-sparkle 1.8s ease-in-out infinite; }
-.gift-button:hover .gift-box, .gift-button:focus-visible .gift-box { transform: translateY(-9px) rotate(-7deg) scale(1.08); }
-.gift-button.opened .gift-box { transform: scale(1.25) rotate(12deg); opacity: .35; }
-.gift-button__label { font: 600 .78rem/1.2 var(--body); letter-spacing: .13em; text-transform: uppercase; border: 1px solid rgba(242,200,121,.55); border-radius: 999px; padding: .85rem 1.2rem; background: rgba(58,15,26,.55); }
-@keyframes gift-sparkle { 50% { transform: rotate(18deg) scale(1.25); opacity: .6; } }
-.final-note { width: min(90vw, 680px); margin: 2rem auto 0; padding: clamp(1.6rem, 5vw, 3rem); text-align: center; color: var(--ink); background: var(--cream); border-radius: 4px; box-shadow: 0 24px 70px rgba(0,0,0,.32); animation: pop .65s var(--ease) both; }
-.final-note h2 { font: 400 clamp(2rem, 6vw, 3.3rem)/1.08 var(--display); margin: .8rem 0 1.1rem; }
-.final-note h2 em { color: var(--wine-3); }
-.final-note > p:not(.eyebrow) { font: 400 1.05rem/1.8 var(--body); }
-.final-note .final-note__sign { font: 2rem var(--display); font-style: italic; color: var(--wine-3); margin-top: 1.4rem; }
-.replay-cake { margin-top: 1.3rem; padding: .8rem 1.2rem; border-radius: 999px; border: 1px solid rgba(58,15,26,.35); color: var(--wine); cursor: pointer; }
-.replay-cake:hover { background: var(--wine); color: var(--cream); }
-@media (prefers-reduced-motion: reduce) { .gift-bow { animation: none; } }
