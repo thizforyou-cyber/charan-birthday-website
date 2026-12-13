@@ -15,7 +15,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 body {
   font-family: var(--body);
   color: var(--cream);
@@ -56,7 +56,7 @@ a { color: inherit; }
   transition: opacity .9s var(--ease), visibility .9s;
 }
 .gate.open { opacity: 0; visibility: hidden; }
-.gate__inner { text-align: center; }
+.gate__inner { text-align: center; padding: 1.5rem; }\n.gate { cursor: pointer; }\n.gate__inner, .gate__inner * { -webkit-tap-highlight-color: transparent; }\n.seal:disabled { opacity: .65; cursor: wait; }
 .gate__to { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(2rem, 6vw, 3.4rem); margin-bottom: 2rem; }
 .gate__to span { color: var(--gold); }
 .seal { width: 140px; height: 140px; animation: bob 3s ease-in-out infinite; transition: transform .4s var(--ease); }
@@ -309,4 +309,18 @@ section { padding: 7rem clamp(1.25rem, 5vw, 5rem); position: relative; }
 }
 @media (prefers-reduced-motion: reduce) {
   .motion-track, .motion-card__image img { animation: none !important; }
+}
+
+
+/* Smoother mobile interactions and lighter memory animations */
+.motion-window { touch-action: pan-y pinch-zoom; }
+.motion-track { transform: translateZ(0); backface-visibility: hidden; }
+.motion-card, .polaroid { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 820px) {
+  .grain { opacity: .055; animation-duration: 2.4s; }
+  .motion-track { animation-duration: 125s; }
+  .hero { padding-top: 6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
