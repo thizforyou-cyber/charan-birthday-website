@@ -96,27 +96,28 @@
   const gateHint = $("#gateHint");
   let gateOpened = false;
 
-  // The photo archive is prepared before app.js is loaded. Enable the entrance
-  // only when the click handler is ready, so early taps are never lost.
-  gateButton.disabled = false;
-  gate.setAttribute("aria-busy", "false");
-  if (gateHint) gateHint.textContent = "tap anywhere to open your surprise";
+  // The inline entrance in index.html works immediately, even while the
+  // photo archive is downloading. This handler adds confetti and music when
+  // the main app has finished loading.
+  if (gate && gateButton) {
+    gateButton.disabled = false;
+    gate.setAttribute("aria-busy", "false");
+    if (gateHint) gateHint.textContent = "tap 25 to open your surprise";
 
-  function openBirthdayGate(event) {
-    if (gateOpened || gateButton.disabled) return;
-    gateOpened = true;
-    const r = gateButton.getBoundingClientRect();
-    gate.classList.add("open");
-    document.body.classList.remove("locked");
-    document.body.classList.add("ready");
-    burst(r.left + r.width / 2, r.top + r.height / 2, 180);
-    setMusic(true);
-    gate.removeEventListener("click", openBirthdayGate);
-    setTimeout(() => gate.remove(), 850);
+    function openBirthdayGate() {
+      if (gateOpened || gate.dataset.opened === "true") return;
+      gateOpened = true;
+      const r = gateButton.getBoundingClientRect();
+      gate.dataset.opened = "true";
+      gate.classList.add("open");
+      document.body.classList.remove("locked");
+      document.body.classList.add("ready");
+      burst(r.left + r.width / 2, r.top + r.height / 2, 180);
+      setMusic(true);
+      setTimeout(() => gate.remove(), 950);
+    }
+    gateButton.addEventListener("click", openBirthdayGate);
   }
-
-  // One tap anywhere on the opening screen is enough (including the seal).
-  gate.addEventListener("click", openBirthdayGate, { once: true });
 
   /* ───── Countdown ───── */
   const target = new Date(cfg.date).getTime();
