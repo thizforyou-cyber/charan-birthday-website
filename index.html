@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy 25th Birthday, Charan</title>
+  <meta name="description" content="Twenty-five years of Charan, in photos, videos and a few words." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233a0f1a'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='%23f2c879' font-family='Georgia' font-style='italic'>25</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn birthday music on">♫ <span>Birthday music off</span></button>
+
+  <!-- Opening envelope -->
+  <div class="gate" id="gate" role="dialog" aria-label="Open your birthday surprise">
+    <div class="gate__inner">
+      <p class="gate__to">for <span data-name>Charan</span></p>
+      <button class="seal" id="openGate" aria-label="Open">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" /><text x="50" y="62" text-anchor="middle">25</text></svg>
+      </button>
+      <p class="gate__hint">tap the seal</p>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="hero__ribbon" aria-hidden="true">
+      <span>happy birthday · happy birthday · happy birthday · happy birthday · happy birthday · happy birthday · happy birthday · happy birthday ·&nbsp;</span>
+      <span>happy birthday · happy birthday · happy birthday · happy birthday · happy birthday · happy birthday · happy birthday · happy birthday ·&nbsp;</span>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow reveal">14 · 12 · 2026</p>
+        <h1 class="hero__title">
+          <span class="line reveal">Happy</span>
+          <span class="line reveal"><em>birthday,</em></span>
+          <span class="line reveal name" data-name>Charan</span>
+        </h1>
+        <p class="hero__lede reveal">A quarter of a century of being wonderful. Scroll down, there's a little something for every year.</p>
+
+        <div class="countdown reveal" id="countdown" aria-live="polite">
+          <div><b data-cd="d">00</b><small>days</small></div>
+          <div><b data-cd="h">00</b><small>hours</small></div>
+          <div><b data-cd="m">00</b><small>min</small></div>
+          <div><b data-cd="s">00</b><small>sec</small></div>
+        </div>
+        <p class="countdown__done" id="countdownDone" hidden>It's today. It's <em>your</em> day.</p>
+      </div>
+
+      <div class="hero__number" aria-hidden="true">
+        <span class="digit d2">2</span>
+        <span class="digit d5">5</span>
+        <svg class="orbit" viewBox="0 0 400 400">
+          <defs><path id="circ" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0" /></defs>
+          <text><textPath href="#circ">twenty-five years · twenty-five years · twenty-five years · </textPath></text>
+        </svg>
+      </div>
+    </div>
+    <a href="#gallery" class="scroll-cue">scroll<span></span></a>
+  </header>
+
+  <section class="gallery" id="gallery">
+    <div class="section-head">
+      <p class="eyebrow">chapter one</p>
+      <h2>The <em>darkroom</em></h2>
+      <p class="hand">pick them up, move them around, tap to look closer</p>
+    </div>
+    <div class="table" id="table"></div>
+    <button class="shuffle" id="shuffle">shuffle the pile</button>
+  </section>
+
+  <section class="memory-motion" id="memoryMotion">
+    <div class="section-head">
+      <p class="eyebrow">chapter three</p>
+      <h2>Moments <em>in motion</em></h2>
+      <p class="hand">every little memory, moving together</p>
+    </div>
+    <div class="motion-window">
+      <div class="motion-track" id="motionTrack" aria-label="Moving photo memories"></div>
+    </div>
+    <p class="motion-note">tap any memory to see it closer</p>
+  </section>
+
+  <section class="letter" id="letter">
+    <div class="letter__paper reveal-on-scroll">
+      <p class="eyebrow">chapter four</p>
+      <h2>Dear <em data-name>Charan</em>,</h2>
+      <div id="letterBody"></div>
+      <p class="letter__sign hand" id="signature"></p>
+    </div>
+  </section>
+
+  <section class="cake" id="cake">
+    <div class="section-head">
+      <p class="eyebrow">the finale</p>
+      <h2>Make a <em>wish</em></h2>
+      <p class="hand" id="cakeHint">tap each candle to blow it out</p>
+    </div>
+    <div class="cake__stage">
+      <div class="candles" id="candles"></div>
+      <div class="cake__body">
+        <div class="tier tier--top"></div>
+        <div class="tier tier--bottom"><span data-name>Charan</span></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+    <p class="wish" id="wish" hidden>Wish made. Now it's on its way. <br /><em>Happy 25th.</em></p>
+  </section>
+
+  <footer class="foot">
+    <p>made with love for <span data-name>Charan</span> · 14.12.2026</p>
+    <a href="#top">back to the top</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lbClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
+    <div class="lightbox__content" id="lbContent"></div>
+    <p class="lightbox__caption hand" id="lbCaption"></p>
+  </div>
+
+  <script src="media/config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
+  <script src="media/boot.js"></script>
+</body>
+</html>
