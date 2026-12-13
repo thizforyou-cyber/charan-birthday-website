@@ -270,6 +270,24 @@
   }, { threshold: 0.2 });
   document.querySelectorAll(".reveal-on-scroll").forEach((el) => io.observe(el));
 
+  /* ───── Final surprise ───── */
+  const openFinalLetter = $("#openFinalLetter");
+  const finalLetter = $("#finalLetter");
+  openFinalLetter.addEventListener("click", () => {
+    finalLetter.hidden = false;
+    openFinalLetter.setAttribute("aria-expanded", "true");
+    openFinalLetter.classList.add("is-open");
+    openFinalLetter.querySelector("span:nth-child(2)").textContent = "Your little surprise";
+    const memory = $("#finalMemory");
+    if (photos.length && !photos[0].placeholder) {
+      memory.innerHTML = `<img src="${esc(photos[0].src)}" alt="${esc(photos[0].caption || "A memory to keep")}" loading="lazy"><span>${esc(photos[0].caption || "A little memory to keep")}</span>`;
+      memory.hidden = false;
+    }
+    finalLetter.scrollIntoView({ behavior: "smooth", block: "center" });
+    burst(innerWidth / 2, innerHeight / 2, 90);
+  }, { once: true });
+  $("#replayStory").addEventListener("click", () => window.location.reload());
+
   /* ───── Cake ───── */
   const candles = $("#candles");
   const count = Math.min(25, Math.max(1, cfg.age || 25));
@@ -294,7 +312,11 @@
         setTimeout(() => {
           burst(innerWidth * 0.25, innerHeight * 0.6, 160);
           burst(innerWidth * 0.75, innerHeight * 0.6, 160);
-        }, 250);
+          const finale = $("#finale");
+          finale.hidden = false;
+          finale.classList.add("finale--show");
+          finale.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 700);
       }
     });
     candles.appendChild(c);
