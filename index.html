@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Reenie+Beanie&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261213-5" />
+  <link rel="stylesheet" href="styles.css?v=20261213-6" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -152,6 +152,29 @@
     <p class="wish" id="wish" hidden>Wish made. Now it's on its way. <br /><em>Happy 25th.</em></p>
   </section>
 
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <div class="finale__stars" aria-hidden="true">✦　·　✧　　·　✦　　✧　·　✦</div>
+    <p class="eyebrow">one last thing...</p>
+    <h2>Before you <em>go</em></h2>
+    <p class="finale__intro">There's a little something left, just for you.</p>
+    <button class="finale__envelope" id="openFinalLetter" type="button" aria-expanded="false" aria-controls="finalLetter">
+      <span class="finale__envelope-icon" aria-hidden="true">✉</span>
+      <span>Open your little surprise</span>
+      <span class="finale__tap">tap to open</span>
+    </button>
+    <div class="finale__letter" id="finalLetter" hidden>
+      <p class="eyebrow">a little wish for you</p>
+      <h3>Keep this <em>close.</em></h3>
+      <p>May the days ahead bring you unexpected happiness, people who make you feel at home, courage for every new beginning, and countless reasons to laugh.</p>
+      <p>And when life gets busy, remember to pause, look around, and enjoy the little moments. They're the ones that become our favourite memories.</p>
+      <p class="finale__closing">Here's to you, Charan. Keep being wonderfully you. 🤍</p>
+      <div class="finale__memory" id="finalMemory" hidden></div>
+      <p class="hand finale__signature">with a little affection, always ♡</p>
+    </div>
+    <button class="finale__replay" id="replayStory" type="button">↺ &nbsp; Replay this little story</button>
+  </section>
+
   <footer class="foot">
     <p>made with love for <span data-name>Charan</span> · 14.12.2026</p>
     <a href="#top">back to the top</a>
@@ -165,8 +188,8 @@
     <p class="lightbox__caption hand" id="lbCaption"></p>
   </div>
 
-  <script src="media/config.js?v=20261213-5"></script>
+  <script src="media/config.js?v=20261213-6"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
-  <script src="media/boot.js?v=20261213-5"></script>
+  <script src="media/boot.js?v=20261213-6"></script>
 </body>
 </html>
