@@ -119,28 +119,51 @@
     gateButton.addEventListener("click", openBirthdayGate);
   }
 
-  /* ───── Countdown ───── */
-  const target = new Date(cfg.date).getTime();
+  /* ───── Annual birthday countdown ───── */
+  // cfg.date supplies the birthday month/day. Pick the next occurrence using
+  // the visitor's local calendar, then roll forward automatically after the day.
+  const birthdayDate = new Date(cfg.date);
   const cd = { d: $('[data-cd="d"]'), h: $('[data-cd="h"]'), m: $('[data-cd="m"]'), s: $('[data-cd="s"]') };
   const pad = (n) => String(n).padStart(2, "0");
+  let celebratedThisVisit = false;
+
+  function getNextBirthdayTarget(now = new Date()) {
+    if (isNaN(birthdayDate.getTime())) return NaN;
+    let year = now.getFullYear();
+    let target = new Date(year, birthdayDate.getMonth(), birthdayDate.getDate(), 0, 0, 0, 0);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (target < today) target = new Date(++year, birthdayDate.getMonth(), birthdayDate.getDate(), 0, 0, 0, 0);
+    return target.getTime();
+  }
+
   function updateCountdown() {
-    const diff = target - Date.now();
-    if (isNaN(target) || diff <= 0) {
+    const now = new Date();
+    const target = getNextBirthdayTarget(now);
+    const diff = target - now.getTime();
+    if (isNaN(target)) {
       $("#countdown").hidden = true;
       $("#countdownDone").hidden = false;
-      return false;
+      return;
     }
+    if (diff <= 0) {
+      $("#countdown").hidden = true;
+      $("#countdownDone").hidden = false;
+      if (!celebratedThisVisit) {
+        celebratedThisVisit = true;
+        burst(innerWidth / 2, innerHeight / 3, 260);
+      }
+      return;
+    }
+    celebratedThisVisit = false;
+    $("#countdown").hidden = false;
+    $("#countdownDone").hidden = true;
     cd.d.textContent = pad(Math.floor(diff / 864e5));
     cd.h.textContent = pad(Math.floor((diff / 36e5) % 24));
     cd.m.textContent = pad(Math.floor((diff / 6e4) % 60));
     cd.s.textContent = pad(Math.floor((diff / 1e3) % 60));
-    return true;
   }
-  if (updateCountdown()) {
-    const t = setInterval(() => {
-      if (!updateCountdown()) { clearInterval(t); burst(innerWidth / 2, innerHeight / 3, 260); }
-    }, 1000);
-  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 
   /* ───── Photos: polaroid table ───── */
   const tints = [
