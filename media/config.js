@@ -11,7 +11,7 @@ window.BIRTHDAY = {
   name: "Charan",
   age: 25,
   // Birthday: 14 December (midnight, visitor's local time). The countdown repeats every year.
-  date: "2027-12-14T00:00:00",
+  date: "2001-12-14T00:00:00",
 
   photos: [
     // { src: "media/photos/01.jpg", caption: "the year everything started" },
